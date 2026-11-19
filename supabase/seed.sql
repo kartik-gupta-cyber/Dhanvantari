@@ -1,5 +1,5 @@
 -- ============================================================================
--- DHANVANTRI PLATFORM — MASTER SEED DATA
+-- DHANVANTARI PLATFORM — MASTER SEED DATA
 -- Pre-populates Super Admin, Hospitals, Clinics, Doctors, Patients & Facilities
 -- Coordinates centered in Tripura / Northeast region for realistic demo
 -- ============================================================================

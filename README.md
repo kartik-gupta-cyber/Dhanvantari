@@ -1,4 +1,4 @@
-# DHANVANTRI — Complete Full-Stack Healthcare Platform
+# DHANVANTARI — Complete Full-Stack Healthcare Platform
 ### *Healthcare for Every Distance*
 **Find &bull; Access &bull; Care &bull; A Healthier Tomorrow**
 
@@ -6,7 +6,7 @@
 
 ## 🌟 Executive Summary
 
-**DHANVANTRI** is a production-grade, full-stack digital healthcare network designed to bridge healthcare delivery across rural Primary Health Centres (PHCs), urban community poly-clinics, and major multi-speciality tertiary hospitals. 
+**DHANVANTARI** is a production-grade, full-stack digital healthcare network designed to bridge healthcare delivery across rural Primary Health Centres (PHCs), urban community poly-clinics, and major multi-speciality tertiary hospitals. 
 
 It provides real-time facility and bed discovery, certified doctor scheduling, unique QR appointment tokens, ABDM-compliant health lockers, in-browser WebRTC tele-consultations, and rapid 1–2 km accident emergency coordination.
 
@@ -15,7 +15,7 @@ It provides real-time facility and bed discovery, certified doctor scheduling, u
 ## 🎯 Key Capabilities & Architecture
 
 ### 1. Dedicated, Independent Portals
-DHANVANTRI enforces strict role separation with independent dashboards, navigation, and permissions:
+DHANVANTARI enforces strict role separation with independent dashboards, navigation, and permissions:
 
 - **Patient Portal (`/patient`)**:
   - Live discovery of government hospitals, PHCs, CHCs, and private clinics.

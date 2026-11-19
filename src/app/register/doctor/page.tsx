@@ -107,7 +107,7 @@ export default function DoctorRegistrationPage() {
             <strong className="block text-amber-950 font-bold mb-0.5">
               Verification Policy Notice
             </strong>
-            Doctor accounts are created in a <span className="font-bold underline">Pending Verification</span> status. You may explore the Doctor Portal workspace, but patients will only be able to book appointments with you once your Medical Registration Number is validated by DHANVANTRI Super Administrators.
+            Doctor accounts are created in a <span className="font-bold underline">Pending Verification</span> status. You may explore the Doctor Portal workspace, but patients will only be able to book appointments with you once your Medical Registration Number is validated by DHANVANTARI Super Administrators.
           </div>
         </div>
 

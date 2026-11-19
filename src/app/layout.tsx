@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth-context';
+import { ThemeProvider } from '@/lib/theme-context';
+import { LanguageProvider } from '@/lib/language-context';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
 
 export const metadata: Metadata = {
-  title: 'DHANVANTRI — Healthcare for Every Distance',
+  title: 'DHANVANTARI — Healthcare for Every Distance',
   description:
     'Full-stack digital healthcare network connecting patients, doctors, rural clinics, and referral hospitals with real-time discovery, telemedicine, and emergency SOS.',
   icons: {
@@ -29,11 +31,15 @@ export default function RootLayout({
         />
       </head>
       <body className="flex flex-col min-h-screen">
-        <AuthProvider>
-          <Header />
-          <div className="flex-1">{children}</div>
-          <Footer />
-        </AuthProvider>
+        <LanguageProvider>
+          <AuthProvider>
+            <ThemeProvider>
+              <Header />
+              <div className="flex-1">{children}</div>
+              <Footer />
+            </ThemeProvider>
+          </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

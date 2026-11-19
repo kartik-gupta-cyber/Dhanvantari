@@ -292,9 +292,97 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       pincode: data.pincode,
       emergency_contact_name: data.emergency_contact_name,
       emergency_contact_phone: data.emergency_contact_phone,
-      abha_id: `94-${Math.floor(1000 + Math.random() * 9000)}-${Math.floor(1000 + Math.random() * 9000)}-${Math.floor(1000 + Math.random() * 9000)}`,
-      pmjay_id: `TR-PMJAY-${Math.floor(1000000 + Math.random() * 9000000)}`,
+      abha_id: data.abha_id || `94-${Math.floor(1000 + Math.random() * 9000)}-${Math.floor(1000 + Math.random() * 9000)}-${Math.floor(1000 + Math.random() * 9000)}`,
+      pmjay_id: data.pmjay_id || `TR-PMJAY-${Math.floor(1000000 + Math.random() * 9000000)}`,
     };
+
+    // Initialize 3 personal sample medical records specifically for this new patient
+    const patientAge = data.dob
+      ? `${2026 - parseInt(data.dob.split('-')[0])} Yrs / ${data.gender || 'Adult'}`
+      : '32 Yrs / Adult';
+
+    storage.addMedicalRecord({
+      patient_id: newUser.id,
+      patient_name: data.full_name,
+      patient_age_gender: patientAge,
+      report_id: `REP-CBC-${Date.now().toString().slice(-4)}`,
+      title: 'Complete Blood Count (CBC) with Differential',
+      category: 'cbc',
+      record_date: new Date().toISOString().split('T')[0],
+      file_url: '/demo-reports/cbc_sample.html',
+      file_type: 'application/pdf',
+      file_size_kb: 420,
+      facility_name: 'Lifecare Central Pathology Diagnostics (Demo Unit)',
+      sample_lab_name: 'Lifecare Central Pathology Diagnostics (Demo Unit)',
+      doctor_name: 'Dr. Debashis Roy',
+      notes: 'Hemoglobin and platelet levels within healthy reference limits. Routine baseline checkup.',
+      is_abha_synced: true,
+      is_demo: true,
+      demo_disclaimer: 'DEMO MEDICAL REPORT — FICTIONAL DATA — NOT FOR CLINICAL USE',
+      test_parameters: [
+        { name: 'Hemoglobin (Hb)', result: '14.1', unit: 'g/dL', reference_range: '13.0 - 17.0', status: 'normal' },
+        { name: 'Total RBC Count', result: '4.80', unit: 'million/mcL', reference_range: '4.50 - 5.90', status: 'normal' },
+        { name: 'Total Leukocyte Count (WBC)', result: '7,500', unit: '/mcL', reference_range: '4,000 - 11,000', status: 'normal' },
+        { name: 'Platelet Count', result: '2.50', unit: 'lakh/mcL', reference_range: '1.50 - 4.50', status: 'normal' },
+      ],
+      findings: 'Normal hemogram and cell morphology.',
+      impression: 'Normal Complete Blood Count profile.',
+      doctor_remarks: 'All parameters normal. Routine annual health maintenance.',
+      shared_with_doctors: ['doc-001', 'doc-002'],
+    });
+
+    storage.addMedicalRecord({
+      patient_id: newUser.id,
+      patient_name: data.full_name,
+      patient_age_gender: patientAge,
+      report_id: `REP-BS-${Date.now().toString().slice(-4)}`,
+      title: 'Blood Sugar Report (Fasting & Post-Prandial)',
+      category: 'blood_sugar',
+      record_date: new Date().toISOString().split('T')[0],
+      file_url: '/demo-reports/sugar_sample.html',
+      file_type: 'application/pdf',
+      file_size_kb: 320,
+      facility_name: 'Agartala Municipal Diagnostic Center',
+      sample_lab_name: 'Agartala Municipal Diagnostic Center',
+      doctor_name: 'Dr. Ananya Sharma',
+      notes: 'Fasting venous plasma glucose within normal limits.',
+      is_abha_synced: true,
+      is_demo: true,
+      demo_disclaimer: 'DEMO MEDICAL REPORT — FICTIONAL DATA — NOT FOR CLINICAL USE',
+      test_parameters: [
+        { name: 'Fasting Blood Sugar (FBS)', result: '92', unit: 'mg/dL', reference_range: '70 - 99 (Normal)', status: 'normal' },
+        { name: 'Post-Prandial Glucose (PPBS)', result: '124', unit: 'mg/dL', reference_range: '< 140 (Normal)', status: 'normal' },
+        { name: 'HbA1c (Estimated)', result: '5.4', unit: '%', reference_range: '< 5.7', status: 'normal' },
+      ],
+      findings: 'Euglycemic glycemic profile.',
+      impression: 'Normal glucose tolerance.',
+      doctor_remarks: 'Maintain balanced dietary habits.',
+      shared_with_doctors: ['doc-001'],
+    });
+
+    storage.addMedicalRecord({
+      patient_id: newUser.id,
+      patient_name: data.full_name,
+      patient_age_gender: patientAge,
+      report_id: `REP-RX-${Date.now().toString().slice(-4)}`,
+      title: 'Sample Digital OPD Prescription',
+      category: 'prescription',
+      record_date: new Date().toISOString().split('T')[0],
+      file_url: '/demo-reports/rx_sample.html',
+      file_type: 'application/pdf',
+      file_size_kb: 350,
+      facility_name: 'AGMC & GBP State Referral Hospital',
+      sample_lab_name: 'AGMC & GBP State Referral Hospital OPD',
+      doctor_name: 'Dr. Debashis Roy',
+      notes: 'Routine health assessment and preventive multivitamin supplementation.',
+      is_abha_synced: true,
+      is_demo: true,
+      demo_disclaimer: 'DEMO MEDICAL REPORT — FICTIONAL DATA — NOT FOR CLINICAL USE',
+      findings: 'Vitals stable. BP: 120/80 mmHg, SpO2: 98%, Pulse: 74 bpm.',
+      impression: 'Healthy adult wellness review.',
+      doctor_remarks: 'Hydration and 30 minutes daily light exercise.',
+      shared_with_doctors: ['doc-002'],
+    });
 
     saveSession(newUser, { patient: newProfile });
     return { success: true, message: 'Patient account registered successfully!' };

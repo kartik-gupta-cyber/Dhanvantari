@@ -1,13 +1,15 @@
 {
-  "name": "dhanvantri",
+  "name": "dhanvantari",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev --port 3000",
     "build": "next build",
     "start": "next start --port 3000",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --experimental-strip-types --test tests/clinic-api.test.mjs tests/token-verification.test.mjs"
   },
+
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
     "canvas-confetti": "^1.9.4",

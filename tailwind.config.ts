@@ -19,8 +19,11 @@ const config: Config = {
           600: '#16a34a',
           700: '#15803d',
           800: '#0f5132', // Deep medical green
+          850: '#0e4d44',
           900: '#0a3d24',
-          950: '#052214',
+          950: '#0c3933', // Deep medical pine
+          pine: '#0c3933',
+          pineDark: '#0e4d44',
         },
         tealMed: {
           50: '#f0fdfa',

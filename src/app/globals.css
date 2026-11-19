@@ -1,8 +1,8 @@
+@import 'leaflet/dist/leaflet.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import 'leaflet/dist/leaflet.css';
 
 @layer base {
   :root {
@@ -11,9 +11,50 @@
     --accent: 16 185 129; /* #10b981 */
   }
 
-  body {
+  /* Modern Dhanvantari Template */
+  html[data-template="modern"] {
+    --theme-primary: #0c3933;
+    --theme-accent: #0d9488;
+  }
+  html[data-template="modern"] body {
     @apply bg-slate-50 text-slate-900 font-sans antialiased min-h-screen selection:bg-emerald-100 selection:text-emerald-900;
   }
+
+  /* Ayushman Bharat ABDM Template */
+  html[data-template="abdm"] {
+    --theme-primary: #064e3b;
+    --theme-accent: #f97316;
+  }
+  html[data-template="abdm"] body {
+    @apply bg-[#fbf9f6] text-stone-950 font-sans antialiased min-h-screen selection:bg-amber-100 selection:text-amber-900;
+  }
+
+  /* Apollo / Practo Minimal Telehealth Template */
+  html[data-template="minimal"] {
+    --theme-primary: #0284c7;
+    --theme-accent: #10b981;
+  }
+  html[data-template="minimal"] body {
+    @apply bg-[#f0f4f8] text-slate-900 font-sans antialiased min-h-screen selection:bg-sky-100 selection:text-sky-900;
+  }
+}
+
+/* Ensure Leaflet containers render with full dimensions and proper layering */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 450px;
+  background-color: #e5e7eb;
+  z-index: 10;
+}
+
+.leaflet-pane {
+  z-index: 400;
+}
+
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 500;
 }
 
 /* Custom Ping Animation for SOS Beacon */
@@ -50,4 +91,21 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+/* Emergency Full-Dark SOS Theme Protection */
+html:has(.emergency-portal-root),
+body:has(.emergency-portal-root) {
+  background-color: #070b14 !important;
+  color: #ffffff !important;
+}
+
+.emergency-portal-root {
+  background-color: #070b14 !important;
+  color: #ffffff !important;
+}
+
+.emergency-portal-root .emergency-card-dark {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
 }

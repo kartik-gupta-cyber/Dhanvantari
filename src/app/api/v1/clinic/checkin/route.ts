@@ -1,77 +1,51 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { storage } from '@/lib/storage';
+import {
+  authenticateClinicRequest,
+  executeClinicCheckin,
+} from '@/lib/api-emr';
 
 export async function POST(req: NextRequest) {
   try {
-    const authHeader = req.headers.get('authorization');
-    const apiKey = req.headers.get('x-api-key') || (authHeader?.startsWith('Bearer ') ? authHeader.substring(7) : null);
-
-    const body = await req.json();
-    const { appointment_code } = body;
-
-    if (!appointment_code) {
+    // 1. API Authentication
+    const auth = authenticateClinicRequest(req.headers);
+    if (!auth.success || !auth.clinic) {
       return NextResponse.json(
         {
+          success: false,
+          status: auth.status,
+          error: auth.error,
+          message: auth.message,
+        },
+        { status: auth.status }
+      );
+    }
+
+    // 2. Body Parsing
+    let body: any;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json(
+        {
+          success: false,
+          status: 400,
           error: 'BAD_REQUEST',
-          message: 'Field `appointment_code` is required.',
+          message: 'Malformed or missing JSON request payload.',
         },
         { status: 400 }
       );
     }
 
-    const appointments = storage.getAppointments();
-    const apt = appointments.find(
-      (a) => a.appointment_code.toUpperCase() === appointment_code.toUpperCase()
-    );
-
-    if (!apt) {
-      storage.addApiLog({
-        client_name: apiKey ? `Key: ${apiKey.substring(0, 8)}...` : 'Anonymous Client',
-        endpoint: '/api/v1/clinic/checkin',
-        http_method: 'POST',
-        request_payload: JSON.stringify(body),
-        response_status: 404,
-      });
-
-      return NextResponse.json(
-        {
-          error: 'NOT_FOUND',
-          message: `Appointment code '${appointment_code}' not found in registry.`,
-        },
-        { status: 404 }
-      );
-    }
-
-    const updated = storage.updateAppointmentStatus(apt.id, 'clinic_checked_in', {
-      clinic_verified: true,
-    });
-
-    storage.addApiLog({
-      client_name: apiKey ? `Clinic Key: ${apiKey.substring(0, 8)}...` : 'Clinic Integration EMR',
-      endpoint: '/api/v1/clinic/checkin',
-      http_method: 'POST',
-      request_payload: JSON.stringify(body),
-      response_status: 200,
-    });
-
-    return NextResponse.json({
-      success: true,
-      message: 'Patient check-in recorded successfully.',
-      data: {
-        appointment_code: updated?.appointment_code,
-        patient_name: updated?.patient_name,
-        doctor_name: updated?.doctor_name,
-        status: updated?.status,
-        clinic_verified: updated?.clinic_verified,
-        clinic_verified_at: updated?.clinic_verified_at,
-        is_cross_verified: updated?.status === 'cross_verified',
-      },
-    });
+    // 3. Execution with validation, clinic matching, idempotency, timestamps, and audit logging
+    const result = executeClinicCheckin(auth.clinic, body, req.headers);
+    return NextResponse.json(result, { status: result.status });
   } catch (error: any) {
     return NextResponse.json(
       {
-        error: 'INTERNAL_ERROR',
-        message: error?.message || 'Server error occurred during check-in.',
+        success: false,
+        status: 500,
+        error: 'INTERNAL_SERVER_ERROR',
+        message: error?.message || 'An unexpected error occurred during clinic check-in.',
       },
       { status: 500 }
     );

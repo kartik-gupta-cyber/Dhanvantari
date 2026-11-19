@@ -1,5 +1,5 @@
 -- ============================================================================
--- DHANVANTRI PLATFORM — MASTER DATABASE SCHEMA
+-- DHANVANTARI PLATFORM — MASTER DATABASE SCHEMA
 -- PostgreSQL / Supabase Migration
 -- Healthcare for Every Distance
 -- ============================================================================

@@ -1,5 +1,5 @@
 // ============================================================================
-// DHANVANTRI PLATFORM — MASTER TYPE DEFINITIONS
+// DHANVANTARI PLATFORM — MASTER TYPE DEFINITIONS
 // ============================================================================
 
 export type UserRole = 'patient' | 'doctor' | 'clinic' | 'hospital' | 'admin';
@@ -20,10 +20,24 @@ export type AppointmentStatus =
   | 'cancelled';
 
 export type MedicalRecordCategory =
+  | 'cbc'
+  | 'blood_sugar'
+  | 'lipid_profile'
+  | 'thyroid'
+  | 'lft'
+  | 'kft'
+  | 'urine_routine'
+  | 'vitamin_d'
+  | 'vitamin_b12'
+  | 'ecg'
+  | 'xray'
+  | 'ultrasound'
+  | 'consultation'
   | 'prescription'
+  | 'discharge_summary'
+  | 'followup'
   | 'lab_report'
   | 'radiology'
-  | 'discharge_summary'
   | 'vaccination'
   | 'other';
 
@@ -85,6 +99,9 @@ export interface Hospital {
   verification_status: VerificationStatus;
   verified_at?: string;
   rating: number;
+  api_enabled?: boolean;
+  api_key?: string;
+  api_webhook_url?: string;
 }
 
 export interface Clinic {
@@ -111,6 +128,17 @@ export interface Clinic {
   api_key?: string;
   api_webhook_url?: string;
   rating: number;
+  // Live Capacity & Telemetry
+  total_beds?: number;
+  available_beds?: number;
+  ventilators_total?: number;
+  ventilators_available?: number;
+  oxygen_cylinders_total?: number;
+  oxygen_cylinders_available?: number;
+  oxygen_flow_status?: string;
+  doctors_total?: number;
+  doctors_available?: number;
+  on_duty_doctor_names?: string[];
 }
 
 export interface DoctorProfile {
@@ -161,8 +189,11 @@ export interface Appointment {
   created_at: string;
   clinic_verified?: boolean;
   clinic_verified_at?: string;
+  doctor_confirmed?: boolean;
+  doctor_confirmed_at?: string;
   patient_confirmed?: boolean;
   patient_confirmed_at?: string;
+  is_expired?: boolean;
 }
 
 export interface PrescriptionMedicine {
@@ -190,9 +221,20 @@ export interface Prescription {
   digital_signature_hash: string;
 }
 
+export interface TestParameter {
+  name: string;
+  result: string;
+  unit: string;
+  reference_range: string;
+  status: 'normal' | 'high' | 'low' | 'abnormal';
+}
+
 export interface MedicalRecord {
   id: string;
   patient_id: string;
+  patient_name?: string;
+  patient_age_gender?: string;
+  report_id?: string;
   title: string;
   category: MedicalRecordCategory;
   record_date: string;
@@ -200,10 +242,21 @@ export interface MedicalRecord {
   file_type: string;
   file_size_kb: number;
   facility_name?: string;
+  sample_lab_name?: string;
   doctor_name?: string;
   notes?: string;
   is_abha_synced: boolean;
+  is_demo?: boolean;
+  demo_disclaimer?: string;
+  test_parameters?: TestParameter[];
+  findings?: string;
+  impression?: string;
+  doctor_remarks?: string;
   shared_with_doctors?: string[];
+  document_name?: string;
+  document_type?: string;
+  file_path?: string;
+  record_status?: 'verified' | 'uploaded' | 'shared';
   created_at: string;
 }
 
@@ -232,3 +285,59 @@ export interface ApiEventLog {
   response_status: number;
   created_at: string;
 }
+
+export interface IntegrationLog {
+  id: string;
+  event_id: string;
+  appointment_code?: string;
+  event_type: string;
+  facility_id: string;
+  facility_name: string;
+  received_at: string;
+  status: 'success' | 'failed' | 'duplicate';
+  http_status: number;
+  error_message?: string;
+  idempotency_key?: string;
+  client_name?: string;
+  request_payload?: string;
+  response_payload?: string;
+}
+
+export type TokenStatus = 'active' | 'consumed' | 'expired' | 'revoked';
+
+export interface AppointmentVerificationToken {
+  id: string;
+  appointment_id: string;
+  appointment_code?: string;
+  clinic_id: string;
+  token_hash: string;
+  expires_at: string;
+  consumed_at?: string | null;
+  created_at: string;
+  created_for: string;
+  token_status: TokenStatus;
+  consumed_by_staff_id?: string;
+}
+
+export interface TokenVerificationAuditLog {
+  id: string;
+  event_type:
+    | 'verification_success'
+    | 'invalid_token'
+    | 'expired_token'
+    | 'already_consumed'
+    | 'wrong_clinic'
+    | 'unauthenticated'
+    | 'rate_limited';
+  clinic_id?: string;
+  clinic_name?: string;
+  staff_id?: string;
+  appointment_id?: string;
+  appointment_code?: string;
+  token_preview?: string; // e.g. "DHANV-****-K9X1" (Never raw token!)
+  reason?: string;
+  timestamp: string;
+  ip_address?: string;
+}
+
+
